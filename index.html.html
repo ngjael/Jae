@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Recurso educativo para aprender mantenimiento preventivo y correctivo de computadoras y periféricos.">
+<title>Proyecto de grado | Mantenimiento preventivo y correctivo de computadoras</title>
+<style>
+
+:root{
+ --navy:#071b33;--navy2:#0c2d4d;--blue:#087fbd;--cyan:#38bdf8;
+ --sky:#eaf7ff;--ink:#1d3348;--muted:#60758a;--paper:#ffffff;
+ --line:#dceaf3;--gold:#fbbf24;--shadow:0 16px 40px rgba(7,38,67,.09)
+}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:#f3f8fc;color:var(--ink);line-height:1.75}
+header{
+ position:relative;overflow:hidden;color:white;text-align:left;padding:70px 22px 78px;
+ background:radial-gradient(circle at 82% 25%,rgba(56,189,248,.28),transparent 27%),
+ linear-gradient(125deg,#06182d 0%,#0b4268 55%,#087fbd 100%)
+}
+header:before,header:after{content:"";position:absolute;border:1px solid #ffffff20;border-radius:50%;pointer-events:none}
+header:before{width:420px;height:420px;right:-110px;top:-190px}
+header:after{width:300px;height:300px;right:15px;top:-120px}
+.header-inner{max-width:1120px;margin:auto;position:relative;z-index:1}
+header .etiqueta{display:inline-block;border:1px solid #ffffff55;background:#ffffff12;border-radius:30px;padding:6px 14px;font-size:.78rem;letter-spacing:1.5px;text-transform:uppercase}
+header h1{font-size:clamp(2rem,5vw,3.6rem);line-height:1.12;max-width:850px;margin:20px 0 14px;letter-spacing:-1.2px}
+header p{margin:7px 0;color:#e1f4ff;max-width:800px}
+header .author{margin-top:23px;display:inline-block;padding:10px 15px;border-radius:12px;background:#ffffff14;border:1px solid #ffffff25}
+nav{position:sticky;top:0;z-index:20;background:rgba(7,27,51,.96);backdrop-filter:blur(12px);padding:11px 12px;box-shadow:0 5px 20px #06182d20}
+nav .nav-inner{max-width:1160px;margin:auto;display:flex;gap:7px;justify-content:center;flex-wrap:wrap}
+nav a{color:#eaf7ff;text-decoration:none;padding:8px 13px;border-radius:9px;font-size:.88rem;font-weight:650;transition:.2s}
+nav a:hover,nav a:focus{background:#ffffff20;color:white}
+main{max-width:1120px;margin:32px auto;padding:0 20px}
+.hero{
+ position:relative;overflow:hidden;text-align:left;padding:46px 42px;margin:24px 0 28px;
+ color:white;border-radius:24px;background:linear-gradient(115deg,#0b3151,#087fbd);
+ box-shadow:0 18px 38px rgba(8,87,133,.2)
+}
+.hero:after{content:"🖥️";position:absolute;right:5%;top:50%;transform:translateY(-50%);font-size:clamp(5rem,12vw,9rem);opacity:.18}
+.hero h2{color:white;font-size:clamp(1.7rem,4vw,2.45rem);line-height:1.2;margin:0 0 15px;max-width:700px}
+.hero p{max-width:740px;color:#e8f7ff}
+.hero .btn{margin-top:12px;background:#fff;color:#075985;font-weight:750}
+.hero .btn:hover{background:#dff4ff}
+.panel,.topic{background:var(--paper);border:1px solid #e4edf4;border-radius:19px;padding:29px;margin:22px 0;box-shadow:var(--shadow)}
+.section-title{text-align:center;color:var(--navy2);margin:42px 0 18px;font-size:clamp(1.5rem,3vw,2rem)}
+.panel h3,.topic h3{color:#086b9e;margin:20px 0 6px}
+.topic{position:relative;scroll-margin-top:100px;border:1px solid var(--line);border-top:4px solid var(--blue)}
+.topic h2{margin:0 0 14px;color:var(--navy2);font-size:1.55rem;line-height:1.35;display:flex;align-items:center;gap:10px}
+.topic h2:before{content:"";display:inline-block;width:7px;height:28px;border-radius:8px;background:linear-gradient(var(--cyan),var(--blue));flex:none}
+.topic p{margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:16px;margin:20px 0}
+.card{background:linear-gradient(145deg,#f7fcff,#edf7fd);border:1px solid #dcecf6;border-radius:15px;padding:19px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 24px #0b426815}
+.card .emoji{font-size:2.15rem;display:inline-flex;width:54px;height:54px;align-items:center;justify-content:center;background:white;border-radius:14px;box-shadow:0 4px 12px #0b426812}
+.card h3{margin:10px 0 4px}
+.card p{margin:0;color:#526a7e}
+.callout{background:#eaf7ff;border:1px solid #cceafa;border-left:5px solid #0b91ce;padding:15px 18px;border-radius:12px;margin:18px 0}
+.warning{background:#fff8e9;border:1px solid #f6e2b4;border-left:5px solid #e6a21a;padding:15px 18px;border-radius:12px;margin:18px 0}
+.diagram{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;background:#f4faff;border:1px dashed #a8cfe5;border-radius:14px;padding:20px;margin:18px 0}
+.diagram span{background:white;border:1px solid #d2e6f2;border-radius:10px;padding:10px 13px;text-align:center;font-weight:650;color:#075985}
+table{width:100%;border-collapse:separate;border-spacing:0;margin:18px 0;background:white;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{border-bottom:1px solid var(--line);padding:12px;text-align:left;vertical-align:top}
+th{background:#eaf6fd;color:#07496e;font-weight:750}
+tr:last-child td{border-bottom:0}
+.btn{display:inline-block;background:var(--blue);color:white;text-decoration:none;border:0;border-radius:10px;padding:12px 19px;font-size:1rem;font-weight:700;cursor:pointer;transition:.2s}
+.btn:hover{background:#075985;transform:translateY(-1px)}
+.question{padding:17px 0;border-bottom:1px solid #e7eef4}
+.question strong{display:block;color:var(--navy2);margin-bottom:8px}
+.question label{display:block;margin:7px 0;padding:8px 11px;border-radius:9px;background:#f7fbfe;cursor:pointer}
+.question label:hover{background:#eaf6fd}
+.question input{accent-color:#087fbd;margin-right:8px}
+#resultado{margin-top:20px;padding:19px;border-radius:13px;background:#e7f5ff;border:1px solid #cceafa;display:none}
+#fuentes a{color:#087fbd;font-weight:650}
+footer{background:linear-gradient(120deg,#06182d,#0b4268);color:white;text-align:center;padding:35px 18px;margin-top:48px;line-height:1.8}
+footer p{margin:5px}
+.small{font-size:.92rem;color:var(--muted)}
+@media(max-width:700px){
+ header{padding:48px 20px 56px}.hero{padding:30px 23px}.hero:after{right:0;opacity:.1}
+ nav{position:static}nav .nav-inner{justify-content:flex-start}
+ nav a{font-size:.82rem;padding:7px 9px}
+ main{padding:0 13px}.panel,.topic{padding:20px;margin:16px 0}
+ table{display:block;overflow-x:auto;white-space:normal}
+}
+@media print{nav,.btn{display:none}body{background:white}.hero,.panel,.topic{box-shadow:none;break-inside:avoid}}
+
+</style>
+</head>
+<body>
+<header>
+ <div class="header-inner">
+  <span class="etiqueta">RECURSO EDUCATIVO DIGITAL</span>
+  <h1>💻 Mantenimiento preventivo y correctivo de computadoras y sus periféricos</h1>
+  <p>Material de aprendizaje para estudiantes de Tercero de Bachillerato Técnico en Informática “C”</p>
+  <p><strong>Unidad Educativa Fiscal “Dolores Sucre” · Guayaquil, Ecuador</strong></p>
+  <p class="author">✦ Estudiante: Jael Kenneth Quiñonez Tenorio<br>Curso: Tercero de Bachillerato Técnico Informática “C”<br>Docente asesor: Mgs. José Ramos<br>Año lectivo: 2026–2027</p>
+ </div>
+</header>
+
+<nav aria-label="Navegación principal"><div class="nav-inner">
+  <a href="#inicio">Inicio</a><a href="#tema1">Temas 1–5</a><a href="#tema6">Temas 6–10</a><a href="#tema11">Temas 11–15</a><a href="#tema16">Temas 16–20</a><a href="#descargas">Descargas</a><a href="#evaluacion">Evaluación</a><a href="#soporte">Preguntas frecuentes</a>
+</div></nav>
+
+<main>
+<section class="hero" id="inicio">
+  <h2>¡Bienvenido al aula virtual!</h2>
+  <p>Este sitio web educativo te guía en el mantenimiento preventivo y correctivo de una computadora. Encontrarás procedimientos paso a paso, orientación para diagnosticar fallas frecuentes, recomendaciones de seguridad, listas de verificación y actividades para comprobar tus conocimientos.</p>
+  <p>Lee los temas en orden, observa los ejemplos y al final realiza la evaluación para comprobar lo aprendido.</p>
+  <a class="btn" href="#tema1">Comenzar a aprender</a>
+</section>
+
+<section class="panel">
+<h2 class="section-title">🎯 Objetivos de aprendizaje</h2><p>La plataforma está organizada en módulos de mantenimiento preventivo y correctivo, recursos descargables, autoevaluación y preguntas frecuentes. Su diseño responsive permite consultarla desde computadoras, tabletas y teléfonos.</p>
+<h3>Objetivo general</h3>
+<p>Instruir a los estudiantes de Tercero de Bachillerato Técnico en Informática en la aplicación del mantenimiento preventivo y correctivo de una computadora mediante un sitio web educativo, accesible e interactivo.</p>
+<h3>Objetivos específicos</h3>
+<ul>
+<li>Reconocer los componentes internos y externos de una computadora.</li>
+<li>Clasificar los periféricos según la función que cumplen.</li>
+<li>Identificar herramientas y normas básicas de seguridad.</li>
+<li>Explicar procedimientos sencillos de mantenimiento preventivo.</li>
+<li>Reconocer fallas frecuentes y comprender el proceso inicial de diagnóstico.</li>
+<li>Aplicar los conocimientos mediante actividades y una evaluación.</li>
+</ul>
+</section>
+
+<h2 class="section-title">📚 Explora los 20 temas de aprendizaje</h2>
+
+<section class="topic" id="tema1">
+<h2>01. Presentación del proyecto y del aula virtual</h2>
+<p>Este sitio web es un recurso de apoyo para estudiar el cuidado de los equipos informáticos. Está dirigido a estudiantes de Tercero de Bachillerato Técnico en Informática y presenta información en temas breves, ejemplos y actividades de repaso.</p>
+<p>El mantenimiento de una computadora no consiste solamente en reparar un equipo cuando deja de funcionar. También implica cuidarlo, mantenerlo limpio, revisar sus conexiones y utilizarlo correctamente para reducir el riesgo de daños.</p>
+<div class="callout"><strong>Idea clave:</strong> cuidar un computador ayuda a conservar su funcionamiento y a prolongar su vida útil.</div>
+</section>
+
+<section class="topic" id="tema2">
+<h2>02. ¿Qué es el mantenimiento de computadoras?</h2>
+<p>El mantenimiento de computadoras es el conjunto de acciones que se realizan para conservar un equipo en buenas condiciones o para solucionar problemas que afectan su funcionamiento. Puede incluir limpieza, revisión de conexiones, actualización de programas, diagnóstico y reemplazo de piezas.</p>
+<h3>¿Por qué es importante?</h3>
+<ul><li>Ayuda a prevenir fallas ocasionadas por polvo, suciedad o descuido.</li><li>Permite detectar problemas antes de que se vuelvan más graves.</li><li>Contribuye al buen rendimiento del equipo.</li><li>Favorece el cuidado de la información y de los dispositivos.</li></ul>
+<p>El mantenimiento debe realizarse de acuerdo con el tipo de equipo y las recomendaciones del fabricante. Las intervenciones internas deben estar a cargo de personas capacitadas o realizarse bajo supervisión docente.</p>
+</section>
+
+<section class="topic" id="tema3">
+<h2>03. Historia y evolución del computador</h2>
+<p>Las computadoras han evolucionado desde máquinas grandes y costosas, utilizadas principalmente para cálculos, hasta equipos personales, portátiles y dispositivos pequeños con gran capacidad de procesamiento.</p>
+<div class="grid">
+<div class="card"><div class="emoji">🧮</div><h3>Primeras herramientas</h3><p>Instrumentos como el ábaco facilitaron operaciones matemáticas antes de la aparición de las computadoras electrónicas.</p></div>
+<div class="card"><div class="emoji">🏢</div><h3>Computadoras antiguas</h3><p>Ocupaban espacios amplios y se utilizaban en instituciones, centros de investigación y grandes organizaciones.</p></div>
+<div class="card"><div class="emoji">🖥️</div><h3>Computadoras personales</h3><p>Se hicieron más accesibles para hogares, oficinas y centros educativos.</p></div>
+<div class="card"><div class="emoji">💻</div><h3>Equipos actuales</h3><p>Existen computadoras portátiles, equipos compactos y dispositivos conectados a Internet.</p></div>
+</div>
+<p>Conocer esta evolución permite comprender por qué los equipos actuales necesitan cuidados físicos, actualizaciones y medidas de seguridad.</p>
+</section>
+
+<section class="topic" id="tema4">
+<h2>04. Componentes internos del computador</h2>
+<p>Los componentes internos se encuentran dentro de la carcasa o gabinete y trabajan en conjunto para procesar información.</p>
+<div class="grid">
+<div class="card"><div class="emoji">🧠</div><h3>Procesador (CPU)</h3><p>Ejecuta instrucciones y realiza operaciones necesarias para el funcionamiento del equipo.</p></div>
+<div class="card"><div class="emoji">🧩</div><h3>Placa madre</h3><p>Conecta los componentes y permite la comunicación entre ellos.</p></div>
+<div class="card"><div class="emoji">📦</div><h3>Memoria RAM</h3><p>Almacena temporalmente datos y programas que se están utilizando. Su contenido se pierde al apagar el equipo.</p></div>
+<div class="card"><div class="emoji">💾</div><h3>Unidad de almacenamiento</h3><p>Guarda el sistema operativo, programas y archivos. Puede ser un disco duro o una unidad SSD.</p></div>
+<div class="card"><div class="emoji">🔌</div><h3>Fuente de alimentación</h3><p>Distribuye energía eléctrica a los componentes internos.</p></div>
+<div class="card"><div class="emoji">🌬️</div><h3>Sistema de refrigeración</h3><p>Ayuda a controlar la temperatura mediante ventiladores y disipadores.</p></div>
+</div>
+<div class="warning"><strong>Precaución:</strong> no se deben tocar componentes internos con el equipo conectado a la corriente. La fuente de alimentación puede conservar riesgos eléctricos; no debe abrirse para una práctica escolar.</div>
+</section>
+
+<section class="topic" id="tema5">
+<h2>05. Componentes externos del computador</h2>
+<p>Son las partes visibles que permiten utilizar el equipo y proteger sus componentes internos. En una computadora de escritorio se reconocen, por ejemplo, el gabinete, el monitor, el teclado, el ratón y los cables de conexión.</p>
+<ul><li><strong>Gabinete:</strong> estructura que protege y sostiene los componentes internos.</li><li><strong>Monitor:</strong> presenta textos, imágenes y videos.</li><li><strong>Teclado:</strong> permite escribir y enviar instrucciones.</li><li><strong>Ratón:</strong> permite mover el puntero y seleccionar elementos.</li><li><strong>Cables y conectores:</strong> transmiten energía o datos, según su función.</li></ul>
+<p>Para conservarlos, se recomienda evitar golpes, mantenerlos libres de polvo y no tirar de los cables al desconectarlos.</p>
+</section>
+
+<section class="topic" id="tema6">
+<h2>06. Periféricos de entrada</h2>
+<p>Son dispositivos que permiten introducir datos o instrucciones en la computadora.</p>
+<div class="grid">
+<div class="card"><div class="emoji">⌨️</div><h3>Teclado</h3><p>Introduce letras, números y comandos.</p></div>
+<div class="card"><div class="emoji">🖱️</div><h3>Ratón</h3><p>Controla el puntero y permite seleccionar opciones.</p></div>
+<div class="card"><div class="emoji">🎙️</div><h3>Micrófono</h3><p>Captura sonidos y voz.</p></div>
+<div class="card"><div class="emoji">📷</div><h3>Cámara web</h3><p>Captura imágenes y video.</p></div>
+<div class="card"><div class="emoji">📄</div><h3>Escáner</h3><p>Digitaliza documentos e imágenes impresas.</p></div>
+</div>
+<p>Su cuidado incluye limpiar las superficies con productos apropiados, evitar derrames y revisar que los conectores estén en buen estado.</p>
+</section>
+
+<section class="topic" id="tema7">
+<h2>07. Periféricos de salida</h2>
+<p>Los periféricos de salida muestran o reproducen la información que procesa la computadora.</p>
+<div class="grid">
+<div class="card"><div class="emoji">🖥️</div><h3>Monitor</h3><p>Muestra información visual.</p></div>
+<div class="card"><div class="emoji">🖨️</div><h3>Impresora</h3><p>Produce documentos o imágenes en papel.</p></div>
+<div class="card"><div class="emoji">🔊</div><h3>Parlantes</h3><p>Reproducen sonidos.</p></div>
+<div class="card"><div class="emoji">🎧</div><h3>Auriculares</h3><p>Permiten escuchar audio de forma individual.</p></div>
+<div class="card"><div class="emoji">📽️</div><h3>Proyector</h3><p>Proyecta imágenes en una superficie amplia.</p></div>
+</div>
+<p>Para mantenerlos en buen estado, se deben proteger de la humedad, evitar golpes y utilizar conexiones compatibles.</p>
+</section>
+
+<section class="topic" id="tema8">
+<h2>08. Dispositivos de almacenamiento</h2>
+<p>Los dispositivos de almacenamiento permiten guardar información para utilizarla después. Algunos son internos y otros se conectan externamente.</p>
+<table><thead><tr><th>Dispositivo</th><th>Descripción</th><th>Recomendación de cuidado</th></tr></thead><tbody>
+<tr><td>Disco duro (HDD)</td><td>Almacena archivos mediante componentes mecánicos y magnéticos.</td><td>Evitar golpes, especialmente mientras funciona.</td></tr>
+<tr><td>Unidad SSD</td><td>Almacena datos en memoria electrónica y no utiliza piezas móviles.</td><td>Evitar daños físicos y mantener copias de seguridad.</td></tr>
+<tr><td>Memoria USB</td><td>Dispositivo portátil para transportar archivos.</td><td>Expulsarla de forma segura y protegerla del polvo.</td></tr>
+<tr><td>Tarjeta de memoria</td><td>Almacena datos en cámaras y otros dispositivos compatibles.</td><td>Evitar retirarla mientras se escriben datos.</td></tr>
+</tbody></table>
+<div class="callout"><strong>Recuerda:</strong> ningún dispositivo es infalible. Es importante guardar copias de seguridad de los archivos importantes.</div>
+</section>
+
+<section class="topic" id="tema9">
+<h2>09. Herramientas para el mantenimiento</h2>
+<p>Las herramientas adecuadas ayudan a realizar tareas de revisión y limpieza con mayor orden. Su uso depende del procedimiento y debe respetar las indicaciones del fabricante.</p>
+<div class="grid">
+<div class="card"><div class="emoji">🪛</div><h3>Destornilladores</h3><p>Permiten retirar o ajustar tornillos del gabinete y algunos dispositivos.</p></div>
+<div class="card"><div class="emoji">🧹</div><h3>Brocha antiestática</h3><p>Ayuda a retirar polvo de superficies apropiadas sin generar tanta electricidad estática.</p></div>
+<div class="card"><div class="emoji">🧽</div><h3>Paño de microfibra</h3><p>Se utiliza para limpiar superficies externas delicadas.</p></div>
+<div class="card"><div class="emoji">🧤</div><h3>Protección personal</h3><p>Los elementos adecuados dependen de la tarea y del entorno de trabajo.</p></div>
+<div class="card"><div class="emoji">⚡</div><h3>Protección antiestática</h3><p>Una pulsera antiestática correctamente utilizada ayuda a reducir el riesgo de descargas electrostáticas.</p></div>
+<div class="card"><div class="emoji">💨</div><h3>Aire para limpieza electrónica</h3><p>Se utiliza siguiendo las instrucciones del fabricante y evitando acercarlo demasiado a los componentes.</p></div>
+</div>
+</section>
+
+<section class="topic" id="tema10">
+<h2>10. Normas de seguridad antes de realizar mantenimiento</h2>
+<p>La seguridad es una parte fundamental de cualquier actividad técnica. Antes de intervenir un equipo, se debe preparar el área de trabajo y conocer los riesgos.</p>
+<ol>
+<li>Guardar los archivos y apagar correctamente la computadora.</li>
+<li>Desconectar el cable de alimentación y los periféricos externos.</li>
+<li>Trabajar en una superficie limpia, seca, ordenada y bien iluminada.</li>
+<li>Evitar alimentos y bebidas cerca del equipo.</li>
+<li>Prevenir descargas electrostáticas utilizando métodos apropiados.</li>
+<li>Utilizar herramientas adecuadas y seguir las instrucciones del fabricante.</li>
+<li>No abrir la fuente de alimentación ni manipular circuitos energizados.</li>
+<li>Solicitar supervisión docente cuando no se tenga experiencia.</li>
+</ol>
+<div class="warning"><strong>Importante:</strong> si se observa un cable deteriorado, olor a quemado, líquido derramado o una pieza dañada, no se debe continuar. Se debe informar al docente o técnico responsable.</div>
+</section>
+
+<section class="topic" id="tema11">
+<h2>11. Mantenimiento preventivo</h2>
+<p>El mantenimiento preventivo reúne acciones planificadas que buscan reducir la posibilidad de fallas y conservar el equipo en buenas condiciones. Se realiza antes de que aparezca un problema grave.</p>
+<h3>Actividades preventivas</h3>
+<ul><li>Limpiar periódicamente las superficies externas.</li><li>Revisar cables, conectores y ventilación.</li><li>Mantener el sistema operativo y los programas actualizados.</li><li>Utilizar protección contra programas maliciosos.</li><li>Comprobar que existan copias de seguridad.</li><li>Evitar bloquear las entradas y salidas de aire.</li></ul>
+<p>La frecuencia depende del ambiente, el uso y las recomendaciones del fabricante. Un equipo utilizado en un lugar con mucho polvo puede necesitar revisiones más frecuentes.</p>
+</section>
+
+<section class="topic" id="tema12">
+<h2>12. Limpieza externa del computador</h2>
+<p>La limpieza externa ayuda a retirar polvo y suciedad de las superficies visibles. Antes de comenzar, el equipo debe estar apagado y desconectado.</p>
+<h3>Pasos generales</h3>
+<ol><li>Apagar y desconectar el equipo.</li><li>Preparar un paño suave de microfibra.</li><li>Limpiar con cuidado la carcasa y las superficies externas.</li><li>Para la pantalla, seguir las indicaciones del fabricante y usar un producto compatible.</li><li>Esperar a que todo esté completamente seco antes de volver a conectar.</li></ol>
+<div class="warning">Nunca rocíes líquidos directamente sobre la computadora, el monitor o el teclado. No utilices productos domésticos agresivos ni materiales abrasivos.</div>
+</section>
+
+<section class="topic" id="tema13">
+<h2>13. Limpieza interna del computador</h2>
+<p>La limpieza interna busca retirar el polvo acumulado dentro del gabinete, especialmente en ventiladores, rejillas y disipadores. Esta actividad requiere conocimientos y supervisión.</p>
+<h3>Consideraciones generales</h3>
+<ul><li>Apagar y desconectar completamente el equipo.</li><li>Consultar las instrucciones del fabricante antes de abrir el gabinete.</li><li>Aplicar medidas de protección contra descargas electrostáticas.</li><li>Retirar el polvo con herramientas apropiadas para equipos electrónicos.</li><li>Evitar tocar contactos y circuitos innecesariamente.</li><li>Comprobar que no queden herramientas u objetos dentro del gabinete antes de cerrar.</li></ul>
+<div class="warning"><strong>Para estudiantes:</strong> la limpieza interna debe realizarse únicamente con autorización y supervisión del docente o técnico. No desmontes componentes si no conoces el procedimiento.</div>
+</section>
+
+<section class="topic" id="tema14">
+<h2>14. Cuidado y mantenimiento de periféricos</h2>
+<p>Los periféricos también necesitan limpieza y revisión porque están expuestos al contacto frecuente, al polvo y al movimiento.</p>
+<table><thead><tr><th>Periférico</th><th>Cuidado básico</th></tr></thead><tbody>
+<tr><td>Teclado</td><td>Apagar o desconectar; limpiar la superficie con un paño adecuado y evitar que entren líquidos.</td></tr>
+<tr><td>Ratón</td><td>Limpiar la carcasa y revisar que el sensor no tenga suciedad.</td></tr>
+<tr><td>Monitor</td><td>Usar paño suave y producto compatible con la pantalla, según el fabricante.</td></tr>
+<tr><td>Parlantes</td><td>Mantener rejillas libres de polvo y evitar humedad.</td></tr>
+<tr><td>Cables</td><td>Evitar dobleces fuertes, tirones y conexiones flojas.</td></tr>
+</tbody></table>
+</section>
+
+<section class="topic" id="tema15">
+<h2>15. Mantenimiento básico de impresoras</h2>
+<p>Las impresoras pueden presentar problemas por polvo, papel mal colocado, cartuchos vacíos o falta de uso. El procedimiento varía según sea una impresora de inyección de tinta o láser.</p>
+<h3>Cuidados generales</h3>
+<ul><li>Colocar la impresora en una superficie estable y ventilada.</li><li>Utilizar papel compatible y almacenarlo en un lugar seco.</li><li>Retirar el papel atascado siguiendo las instrucciones del equipo.</li><li>Revisar los niveles de tinta o tóner.</li><li>Realizar las tareas de limpieza y alineación desde el software cuando el fabricante lo recomiende.</li></ul>
+<div class="warning">En impresoras láser, algunas piezas internas pueden alcanzar temperaturas elevadas. No se deben tocar las zonas calientes ni desmontar partes sin capacitación.</div>
+</section>
+
+<section class="topic" id="tema16">
+<h2>16. Mantenimiento correctivo</h2>
+<p>El mantenimiento correctivo se realiza cuando una computadora o periférico ya presenta una falla. Su finalidad es identificar la causa del problema y aplicar una solución adecuada.</p>
+<h3>Etapas generales</h3>
+<ol><li>Escuchar al usuario y registrar qué sucede.</li><li>Observar los síntomas y revisar mensajes de error.</li><li>Comprobar conexiones externas sencillas y seguras.</li><li>Realizar pruebas de diagnóstico apropiadas.</li><li>Determinar la causa probable.</li><li>Aplicar la reparación o solicitar apoyo técnico.</li><li>Verificar el funcionamiento y registrar el trabajo realizado.</li></ol>
+<p>No toda falla requiere cambiar una pieza. En algunos casos puede deberse a una conexión floja, configuración incorrecta o problema de software.</p>
+</section>
+
+<section class="topic" id="tema17">
+<h2>17. Fallas frecuentes de una computadora</h2>
+<p>Reconocer los síntomas ayuda a describir el problema y decidir qué revisión se necesita. Un mismo síntoma puede tener varias causas, por eso no se debe asegurar un diagnóstico sin realizar pruebas.</p>
+<table><thead><tr><th>Síntoma</th><th>Posibles causas</th><th>Primera revisión segura</th></tr></thead><tbody>
+<tr><td>El equipo no enciende</td><td>Falta de energía, cable desconectado o falla interna.</td><td>Comprobar la toma y el cable sin abrir el equipo.</td></tr>
+<tr><td>No hay imagen</td><td>Monitor apagado, cable de video flojo o problema interno.</td><td>Verificar alimentación y conexión del monitor.</td></tr>
+<tr><td>El equipo está lento</td><td>Pocos recursos disponibles, programas en segundo plano o almacenamiento lleno.</td><td>Revisar el uso de recursos y el espacio disponible.</td></tr>
+<tr><td>Se calienta demasiado</td><td>Ventilación obstruida, polvo o sistema de refrigeración defectuoso.</td><td>Apagar si presenta temperatura anormal y solicitar revisión.</td></tr>
+<tr><td>No hay conexión a Internet</td><td>Problema de red, configuración o proveedor.</td><td>Comprobar conexión y estado del servicio.</td></tr>
+<tr><td>El teclado no responde</td><td>Conexión, batería o configuración.</td><td>Revisar el cable, puerto o batería según el modelo.</td></tr>
+</tbody></table>
+</section>
+
+<section class="topic" id="tema18">
+<h2>18. Diagnóstico básico de problemas</h2>
+<p>Diagnosticar significa recopilar información y realizar comprobaciones para encontrar la posible causa de una falla. Un buen diagnóstico evita cambiar piezas sin necesidad.</p>
+<h3>Preguntas que ayudan</h3>
+<ul><li>¿Qué estaba haciendo el usuario cuando apareció el problema?</li><li>¿Cuándo comenzó la falla?</li><li>¿Aparece algún mensaje en la pantalla?</li><li>¿El problema ocurre siempre o de manera ocasional?</li><li>¿Se realizó algún cambio reciente en el equipo?</li></ul>
+<div class="diagram"><span>Observar el síntoma</span><span>→</span><span>Reunir información</span><span>→</span><span>Comprobar</span><span>→</span><span>Proponer solución</span><span>→</span><span>Verificar</span></div>
+<p>El diagnóstico debe documentarse. Anotar el síntoma, las pruebas realizadas y el resultado permite explicar el trabajo y dar seguimiento al equipo.</p>
+</section>
+
+<section class="topic" id="tema19">
+<h2>19. Guías prácticas y listas de verificación</h2>
+<p>Las guías prácticas organizan las tareas que se deben revisar antes, durante y después de un mantenimiento. Úsalas como apoyo y realiza cualquier intervención interna únicamente con autorización y supervisión del docente o técnico.</p>
+<div class="card">
+<h3>Guía preventiva: revisión periódica</h3><p>Verifica el estado exterior, ventilación, cables, actualizaciones del sistema, controladores, espacio de almacenamiento y copias de seguridad. Registra la fecha y cualquier novedad.</p><h3>Actividad 1. Identificación de componentes</h3>
+<p>Observa una computadora apagada y señala el monitor, gabinete, teclado, ratón y cables. Si tienes imágenes o fichas de componentes, clasifícalos como internos o externos.</p>
+</div>
+<div class="card">
+<h3>Actividad 2. Clasificación de periféricos</h3>
+<p>Escribe cinco ejemplos de periféricos y clasifícalos como entrada, salida o almacenamiento. Explica qué función cumple cada uno.</p>
+</div>
+<div class="card">
+<h3>Actividad 3. Lista de seguridad</h3>
+<p>Antes de una limpieza externa simulada, prepara una lista de cinco precauciones que se deben cumplir.</p>
+</div>
+<div class="card">
+<h3>Actividad 4. Análisis de una falla</h3>
+<p>Situación: el monitor está encendido, pero no muestra imagen. Escribe tres posibles causas y dos comprobaciones externas seguras que podrías realizar.</p>
+</div>
+<div class="callout"><strong>Reflexiona:</strong> ¿por qué es importante identificar la causa de una falla antes de intentar repararla?</div>
+</section>
+
+<section class="topic" id="tema20">
+<h2>20. Repaso general, recursos y preparación para la evaluación</h2>
+<p>Antes de responder la evaluación, recuerda estos conceptos:</p>
+<ul><li>Los componentes internos procesan, almacenan y distribuyen información.</li><li>Los periféricos de entrada permiten ingresar datos y los de salida presentan resultados.</li><li>El mantenimiento preventivo busca reducir la posibilidad de fallas.</li><li>El mantenimiento correctivo atiende problemas que ya se han presentado.</li><li>La seguridad y la supervisión son indispensables al realizar tareas técnicas.</li><li>El diagnóstico requiere observar, comprobar y registrar, no adivinar.</li></ul>
+<a class="btn" href="#evaluacion">Ir a la evaluación final</a>
+</section>
+
+
+<section class="panel" id="descargas">
+<h2 class="section-title">📥 Centro de descargas y listas de verificación</h2>
+<p>En este espacio puedes obtener una lista básica para registrar las actividades de mantenimiento. Descárgala, complétala durante una práctica autorizada y conserva el registro como evidencia del trabajo realizado.</p>
+<div class="grid">
+ <div class="card"><div class="emoji">📋</div><h3>Checklist de mantenimiento preventivo</h3><p>Lista de revisión externa, limpieza, ventilación, actualizaciones y respaldo de información.</p><button class="btn" type="button" id="descargarChecklist">Descargar checklist</button></div>
+ <div class="card"><div class="emoji">🧾</div><h3>Registro de mantenimiento</h3><p>Formato sencillo para anotar fecha, equipo, síntoma, revisión realizada y observaciones.</p><button class="btn" type="button" id="descargarRegistro">Descargar registro</button></div>
+</div>
+<div class="callout"><strong>Uso responsable:</strong> los documentos son guías de apoyo académico. No sustituyen los manuales del fabricante ni la supervisión técnica.</div>
+</section>
+
+<section class="panel" id="soporte">
+<h2 class="section-title">❓ Soporte y preguntas frecuentes</h2>
+<details class="card"><summary><strong>¿Cada cuánto tiempo debo realizar mantenimiento preventivo?</strong></summary><p>Depende del ambiente, la frecuencia de uso y las recomendaciones del fabricante. Lo importante es establecer revisiones periódicas y registrar las actividades.</p></details>
+<details class="card"><summary><strong>¿Qué hago si la computadora se calienta demasiado?</strong></summary><p>Guarda tu trabajo si es posible, apaga el equipo si presenta temperatura anormal y solicita una revisión. No abras el equipo ni manipules sus componentes sin capacitación.</p></details>
+<details class="card"><summary><strong>¿Debo desfragmentar cualquier unidad de almacenamiento?</strong></summary><p>No. La desfragmentación tradicional se utiliza para discos duros HDD. En unidades SSD, el sistema operativo aplica procesos de optimización diferentes; utiliza la herramienta del sistema y sigue las recomendaciones del fabricante.</p></details>
+<details class="card"><summary><strong>¿Cómo actualizo los controladores?</strong></summary><p>Identifica el modelo del equipo o componente y utiliza Windows Update o la página oficial del fabricante. Evita descargar controladores desde sitios desconocidos.</p></details>
+<details class="card"><summary><strong>¿Qué diferencia existe entre mantenimiento preventivo y correctivo?</strong></summary><p>El preventivo busca reducir la posibilidad de fallas mediante revisiones y cuidados periódicos. El correctivo se aplica cuando ya existe un problema que necesita diagnóstico y solución.</p></details>
+<details class="card"><summary><strong>¿Qué debo hacer si no puedo identificar una falla?</strong></summary><p>Registra los síntomas, evita realizar cambios al azar y solicita apoyo del docente o de un técnico capacitado.</p></details>
+</section>
+
+<section class="panel" id="evaluacion">
+<h2 class="section-title">📝 Comprueba lo que has aprendido</h2>
+<p>Selecciona una respuesta para cada pregunta y presiona “Calificar evaluación”. Cada respuesta correcta vale un punto. La nota se calcula sobre 10.</p>
+<form id="quiz">
+<div class="question"><strong>1. ¿Cuál es el objetivo del mantenimiento preventivo?</strong>
+<label><input type="radio" name="q1" value="a"> Esperar a que el equipo se dañe.</label>
+<label><input type="radio" name="q1" value="b"> Reducir la posibilidad de fallas mediante cuidados periódicos.</label>
+<label><input type="radio" name="q1" value="c"> Cambiar todos los componentes.</label></div>
+<div class="question"><strong>2. ¿Qué componente ejecuta instrucciones?</strong>
+<label><input type="radio" name="q2" value="a"> Procesador.</label>
+<label><input type="radio" name="q2" value="b"> Monitor.</label>
+<label><input type="radio" name="q2" value="c"> Teclado.</label></div>
+<div class="question"><strong>3. ¿Cuál es un periférico de entrada?</strong>
+<label><input type="radio" name="q3" value="a"> Parlante.</label>
+<label><input type="radio" name="q3" value="b"> Monitor.</label>
+<label><input type="radio" name="q3" value="c"> Teclado.</label></div>
+<div class="question"><strong>4. ¿Cuál es un dispositivo de almacenamiento?</strong>
+<label><input type="radio" name="q4" value="a"> Memoria USB.</label>
+<label><input type="radio" name="q4" value="b"> Micrófono.</label>
+<label><input type="radio" name="q4" value="c"> Parlante.</label></div>
+<div class="question"><strong>5. ¿Qué se debe hacer antes de limpiar el equipo?</strong>
+<label><input type="radio" name="q5" value="a"> Mojarlo.</label>
+<label><input type="radio" name="q5" value="b"> Apagarlo y desconectarlo.</label>
+<label><input type="radio" name="q5" value="c"> Dejarlo encendido.</label></div>
+<div class="question"><strong>6. ¿Qué es el mantenimiento correctivo?</strong>
+<label><input type="radio" name="q6" value="a"> Una decoración del equipo.</label>
+<label><input type="radio" name="q6" value="b"> Una revisión sin motivo.</label>
+<label><input type="radio" name="q6" value="c"> Una intervención para solucionar una falla.</label></div>
+<div class="question"><strong>7. ¿Qué herramienta ayuda a ajustar tornillos?</strong>
+<label><input type="radio" name="q7" value="a"> Destornillador.</label>
+<label><input type="radio" name="q7" value="b"> Auricular.</label>
+<label><input type="radio" name="q7" value="c"> Memoria USB.</label></div>
+<div class="question"><strong>8. ¿Qué dispositivo presenta información visual?</strong>
+<label><input type="radio" name="q8" value="a"> Micrófono.</label>
+<label><input type="radio" name="q8" value="b"> Monitor.</label>
+<label><input type="radio" name="q8" value="c"> Teclado.</label></div>
+<div class="question"><strong>9. ¿Qué conviene hacer ante una falla?</strong>
+<label><input type="radio" name="q9" value="a"> Cambiar piezas sin revisar.</label>
+<label><input type="radio" name="q9" value="b"> Golpear el equipo.</label>
+<label><input type="radio" name="q9" value="c"> Observar síntomas y realizar un diagnóstico.</label></div>
+<div class="question"><strong>10. ¿Qué se debe hacer si no se conoce un procedimiento técnico?</strong>
+<label><input type="radio" name="q10" value="a"> Pedir supervisión al docente o técnico.</label>
+<label><input type="radio" name="q10" value="b"> Intentar abrir cualquier componente.</label>
+<label><input type="radio" name="q10" value="c"> Manipular el equipo conectado.</label></div>
+<button class="btn" type="submit">Calificar evaluación</button>
+<button class="btn" type="reset" style="background:#64748b">Volver a responder</button>
+</form>
+<div id="resultado" role="status" aria-live="polite"></div>
+</section>
+
+<section class="panel" id="fuentes">
+<h2 class="section-title">Fuentes de consulta y bibliografía</h2>
+<p>Para ampliar los contenidos, consulta documentación técnica y materiales educativos confiables. Verifica la edición y fecha de cada documento antes de incorporarlo a la bibliografía del informe académico.</p>
+<ul>
+<li><a href="https://support.microsoft.com/es-es/windows" target="_blank" rel="noopener">Microsoft Support – Ayuda y soporte de Windows.</a></li>
+<li><a href="https://www.dell.com/support/home/es-ec" target="_blank" rel="noopener">Dell Support – Manuales y soporte técnico.</a></li>
+<li><a href="https://support.hp.com/lamerica_nsc_carib-es" target="_blank" rel="noopener">HP Support – Información y mantenimiento de equipos.</a></li>
+<li><a href="https://www.cisa.gov/secure-our-world" target="_blank" rel="noopener">CISA – Recomendaciones de seguridad digital.</a></li>
+</ul>
+<p class="small">Nota académica: estas páginas son recursos de consulta. En el documento escrito se deben registrar las fuentes específicas realmente utilizadas, con sus títulos, fechas y formato APA 7.</p>
+</section>
+</main>
+
+<footer>
+<h3>Proyecto de grado · Servicio TIC: Informática</h3>
+<p>Unidad Educativa Fiscal “Dolores Sucre” · Guayaquil, Ecuador</p>
+<p>Estudiante: Jael Kenneth Quiñonez Tenorio · Docente asesor: Mgs. José Ramos</p><p>Tercero de Bachillerato Técnico Informática “C” · Año lectivo 2026–2027</p>
+<p>Aprender para prevenir, diagnosticar y cuidar los equipos informáticos.</p>
+</footer>
+
+<script>
+document.getElementById("quiz").addEventListener("submit",function(event){
+ event.preventDefault();
+ const correctas={q1:"b",q2:"a",q3:"c",q4:"a",q5:"b",q6:"c",q7:"a",q8:"b",q9:"c",q10:"a"};
+ let puntos=0,respondidas=0;
+ for(const pregunta in correctas){
+  const seleccion=document.querySelector('input[name="'+pregunta+'"]:checked');
+  if(seleccion){respondidas++;if(seleccion.value===correctas[pregunta])puntos++;}
+ }
+ const salida=document.getElementById("resultado");
+ salida.style.display="block";
+ if(respondidas<10){
+  salida.innerHTML="<strong>Te faltan respuestas.</strong> Has contestado "+respondidas+" de 10 preguntas. Completa todas para obtener tu calificación.";
+ }else{
+  const nota=puntos;
+  salida.innerHTML="<h3>Resultado de tu evaluación</h3><p>Respuestas correctas: "+puntos+" de 10.</p><p><strong>Calificación: "+nota.toFixed(2)+" / 10</strong></p><p>"+(nota>=9?"¡Excelente trabajo!":nota>=7?"¡Buen trabajo! Sigue repasando.":"Sigue estudiando los temas y vuelve a intentarlo.")+"</p>";
+ }
+});
+document.getElementById("quiz").addEventListener("reset",function(){
+ document.getElementById("resultado").style.display="none";
+});
+
+document.getElementById("descargarChecklist").addEventListener("click",function(){
+ const contenido = "LISTA DE VERIFICACIÓN - MANTENIMIENTO PREVENTIVO\n\nEquipo: ______________________________\nResponsable: __________________________\nFecha: ________________________________\n\n[ ] Guardar archivos y cerrar programas.\n[ ] Apagar y desconectar el equipo antes de limpieza externa.\n[ ] Revisar visualmente cables y conectores.\n[ ] Comprobar que las rejillas de ventilación estén libres.\n[ ] Limpiar superficies externas con materiales apropiados.\n[ ] Revisar actualizaciones del sistema operativo.\n[ ] Revisar actualizaciones de controladores desde fuentes oficiales.\n[ ] Comprobar espacio disponible y estado de almacenamiento.\n[ ] Verificar que existan copias de seguridad.\n[ ] Registrar temperatura o alertas con herramientas confiables.\n\nObservaciones: ______________________________________________\n_____________________________________________________________\n\nNota: las intervenciones internas requieren capacitación y supervisión.";
+ descargarTexto("checklist_mantenimiento_preventivo.txt",contenido);
+});
+document.getElementById("descargarRegistro").addEventListener("click",function(){
+ const contenido = "REGISTRO DE MANTENIMIENTO DE COMPUTADORA\n\nInstitución: Unidad Educativa Fiscal Dolores Sucre\nEstudiante: _________________________________________________\nCurso: Tercero de Bachillerato Técnico Informática C\nFecha: _____________________________________________________\nEquipo / código: ____________________________________________\nTipo: [ ] Preventivo  [ ] Correctivo\n\nDescripción del estado o falla:\n_____________________________________________________________\n\nRevisión o actividad realizada:\n_____________________________________________________________\n\nHerramientas o programas utilizados:\n_____________________________________________________________\n\nResultado y observaciones:\n_____________________________________________________________\n\nResponsable / docente supervisor: ___________________________";
+ descargarTexto("registro_mantenimiento_computadora.txt",contenido);
+});
+function descargarTexto(nombre,contenido){
+ const archivo = new Blob([contenido],{type:"text/plain;charset=utf-8"});
+ const enlace = document.createElement("a");
+ enlace.href = URL.createObjectURL(archivo);
+ enlace.download = nombre;
+ document.body.appendChild(enlace);
+ enlace.click();
+ enlace.remove();
+ URL.revokeObjectURL(enlace.href);
+}
+
+</script>
+</body>
+</html>
